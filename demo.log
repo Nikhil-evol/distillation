@@ -1,0 +1,118 @@
+
+recommend_inputs(36, 0.915) in 8.32s
+{
+  "recommended_inputs": {
+    "Total Number of Stages": 36,
+    "Main Feed Stage": 26,
+    "Solvent Feed Stage": 3,
+    "Solvent-to-Feed Ratio": 0.4690904512662206,
+    "Reflux Ratio": 1.80001859195117,
+    "Distillate Rate": 152.19395203476756,
+    "Solvent Feed Temperature": 60.13272466497197,
+    "Operating Pressure": 0.815772897671846,
+    "Feed Composition": 0.915,
+    "Feed Flow Rate": 172.77304045246845
+  },
+  "predicted_outputs": {
+    "Distillate Purity": 0.9972164630889893,
+    "Bottoms Purity": 0.8437152821655481,
+    "Solvent Loss": 0.0,
+    "Reboiler Duty": 26454.27028424576,
+    "Condenser Duty": 24782.122338141293,
+    "Specific Energy Consumption": 174.4148519534384
+  },
+  "score_breakdown": {
+    "purity_score": 0.9942002296447754,
+    "duty_score": 1.0413494530753615,
+    "objective": 1.0177748413600685,
+    "ethanol_recovery": 0.9600409635491686,
+    "reliability_risk": 0.0018419227057670292,
+    "violations": ""
+  },
+  "search_stats": {
+    "evaluated": 26000,
+    "feasible": 9472
+  },
+  "warnings": []
+}
+Pareto front (purity, reboiler duty):
+  0.99722  26454
+  0.99733  26554
+  0.99748  26629
+  0.99763  26745
+  0.99763  26764
+  0.99788  26868
+  0.99797  26953
+  0.99815  27292
+  0.99833  27904
+  0.99867  27989
+
+Sensitivity: Reflux Ratio (base 1.800)
+      1.800  purity=0.99722  duty=    26454 <- base
+      1.813  purity=0.99730  duty=    26476
+      1.825  purity=0.99741  duty=    26540
+      1.838  purity=0.99744  duty=    26768
+      1.850  purity=0.99748  duty=    26802
+      1.862  purity=0.99748  duty=    26798
+      1.875  purity=0.99744  duty=    26953
+      1.887  purity=0.99754  duty=    26913
+      1.900  purity=0.99758  duty=    26885
+      1.912  purity=0.99760  duty=    26879
+      1.925  purity=0.99758  duty=    27226
+      1.937  purity=0.99758  duty=    27217
+      1.950  purity=0.99760  duty=    27298
+      1.962  purity=0.99757  duty=    27339
+      1.975  purity=0.99757  duty=    27481
+      1.987  purity=0.99727  duty=    27488
+      2.000  purity=0.99708  duty=    27515
+      2.012  purity=0.99690  duty=    27874
+      2.025  purity=0.99688  duty=    28120
+      2.037  purity=0.99716  duty=    28117
+      2.050  purity=0.99727  duty=    28180
+      2.062  purity=0.99733  duty=    28183
+      2.075  purity=0.99731  duty=    28604
+      2.087  purity=0.99727  duty=    28773
+      2.100  purity=0.99620  duty=    28889
+
+Sensitivity: Distillate Rate (base 152.194)
+    150.009  purity=0.99729  duty=    26622
+    150.381  purity=0.99734  duty=    26578
+    150.753  purity=0.99725  duty=    26593
+    151.126  purity=0.99733  duty=    26356
+    151.498  purity=0.99718  duty=    26351
+    151.870  purity=0.99725  duty=    26398
+    152.194  purity=0.99722  duty=    26454 <- base
+    152.242  purity=0.99722  duty=    26454
+    152.614  purity=0.99728  duty=    26515
+    152.987  purity=0.99744  duty=    26545
+    153.359  purity=0.99739  duty=    26632
+    153.731  purity=0.99744  duty=    26622
+    154.103  purity=0.99742  duty=    26700
+    154.475  purity=0.99738  duty=    26699
+    154.847  purity=0.99742  duty=    26693
+    155.220  purity=0.99744  duty=    26743
+    155.592  purity=0.99742  duty=    26711
+    155.964  purity=0.99698  duty=    26716
+    156.336  purity=0.99672  duty=    26866
+    156.708  purity=0.99665  duty=    26963
+    157.080  purity=0.99653  duty=    27100
+    157.453  purity=0.99643  duty=    27173
+    157.825  purity=0.99632  duty=    27158
+    158.197  purity=0.99563  duty=    27236
+    158.569  purity=0.99585  duty=    27663
+    158.941  purity=0.99395  duty=    27679
+
+Sensitivity: Main Feed Stage (base 26.000)
+     20.000  purity=0.99636  duty=    26498
+     21.000  purity=0.99642  duty=    26508
+     22.000  purity=0.99640  duty=    26505
+     23.000  purity=0.99666  duty=    26450
+     24.000  purity=0.99686  duty=    26493
+     25.000  purity=0.99735  duty=    26476
+     26.000  purity=0.99722  duty=    26454 <- base
+     27.000  purity=0.99703  duty=    26476
+     28.000  purity=0.99707  duty=    26556
+     29.000  purity=0.99700  duty=    26547
+     30.000  purity=0.99682  duty=    26551
+     31.000  purity=0.99698  duty=    26536
+     32.000  purity=0.99686  duty=    26500

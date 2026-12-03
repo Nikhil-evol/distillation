@@ -1,0 +1,472 @@
+{
+  "created_unix": 1796139862.357227,
+  "data_file": "aspen_edc_14000_dataset.xlsx",
+  "feature_order": [
+    "Total Number of Stages",
+    "Main Feed Stage",
+    "Solvent Feed Stage",
+    "Solvent-to-Feed Ratio",
+    "Reflux Ratio",
+    "Distillate Rate",
+    "Solvent Feed Temperature",
+    "Operating Pressure",
+    "Feed Composition",
+    "Feed Flow Rate"
+  ],
+  "model_feature_order": [
+    "Total Number of Stages",
+    "Main Feed Stage",
+    "Solvent Feed Stage",
+    "Solvent-to-Feed Ratio",
+    "Reflux Ratio",
+    "Distillate Rate",
+    "Solvent Feed Temperature",
+    "Operating Pressure",
+    "Feed Composition",
+    "Feed Flow Rate",
+    "D_over_F",
+    "Distillate Cut",
+    "Solvent Flow",
+    "Boilup Proxy",
+    "Stripping Stages",
+    "Extractive Stages"
+  ],
+  "targets": [
+    "Distillate Purity",
+    "Bottoms Purity",
+    "Solvent Loss",
+    "Reboiler Duty",
+    "Condenser Duty",
+    "Specific Energy Consumption"
+  ],
+  "column_map": {
+    "inputs": {
+      "Total Number of Stages": "Total_Stages",
+      "Main Feed Stage": "Main_Feed_Stage",
+      "Solvent Feed Stage": "Solvent_Feed_Stage",
+      "Solvent-to-Feed Ratio": "Solvent_To_Feed_Ratio",
+      "Reflux Ratio": "Reflux_Ratio",
+      "Distillate Rate": "Distillate_Rate_kghr",
+      "Solvent Feed Temperature": "Solvent_Feed_Temp_C",
+      "Operating Pressure": "Operating_Pressure_bar",
+      "Feed Composition": "Feed_Ethanol_MassFrac",
+      "Feed Flow Rate": "Feed_Flow_Rate_kghr"
+    },
+    "outputs": {
+      "Distillate Purity": "Distillate_Purity",
+      "Bottoms Purity": "Bottoms_Purity",
+      "Solvent Loss": "Solvent_Loss_kghr",
+      "Reboiler Duty": "Reboiler_Duty",
+      "Condenser Duty": "Condenser_Duty",
+      "Specific Energy Consumption": "Specific_Energy_Consumption"
+    }
+  },
+  "units": {
+    "Distillate Rate": "kg/h",
+    "Feed Flow Rate": "kg/h",
+    "Solvent Feed Temperature": "\u00b0C",
+    "Operating Pressure": "bar",
+    "Feed Composition": "ethanol mass frac",
+    "Solvent Loss": "kg/h",
+    "Reboiler Duty": "dataset units",
+    "Condenser Duty": "dataset units",
+    "Specific Energy Consumption": "dataset units"
+  },
+  "integer_features": [
+    "Main Feed Stage",
+    "Solvent Feed Stage",
+    "Total Number of Stages"
+  ],
+  "bounds": {
+    "Total Number of Stages": [
+      28.0,
+      44.0
+    ],
+    "Main Feed Stage": [
+      7.0,
+      41.0
+    ],
+    "Solvent Feed Stage": [
+      3.0,
+      6.0
+    ],
+    "Solvent-to-Feed Ratio": [
+      0.45004745796434,
+      0.8499570666820198
+    ],
+    "Reflux Ratio": [
+      1.80001859195117,
+      3.79938966274239
+    ],
+    "Distillate Rate": [
+      150.009062916044,
+      194.9919974412655
+    ],
+    "Solvent Feed Temperature": [
+      40.00051294902237,
+      64.99727655376563
+    ],
+    "Operating Pressure": [
+      0.8001020373250771,
+      1.49998170735238
+    ],
+    "Feed Composition": [
+      0.8800071660768093,
+      0.9499929779011603
+    ],
+    "Feed Flow Rate": [
+      160.0148156236354,
+      239.9708500340355
+    ]
+  },
+  "stage_rules": {
+    "direction": "Solvent Feed Stage < Main Feed Stage <= Total Number of Stages (stages counted from the top; solvent enters above the main feed)",
+    "observed_fraction_satisfying": {
+      "solvent_stage_lt_main_feed_stage": 1.0,
+      "main_feed_stage_le_total_stages": 1.0,
+      "main_feed_stage_lt_total_stages": 1.0,
+      "solvent_stage_ge_1": 1.0
+    },
+    "min_main_minus_solvent": 4,
+    "min_total_minus_main": 3
+  },
+  "output_ranges": {
+    "Distillate Purity": [
+      0.8339494985942421,
+      0.9981688896334224
+    ],
+    "Bottoms Purity": [
+      0.3397831585499527,
+      1.0
+    ],
+    "Solvent Loss": [
+      7.638635655894585e-19,
+      10.0809898
+    ],
+    "Reboiler Duty": [
+      27860.214927999998,
+      61861.74431200003
+    ],
+    "Condenser Duty": [
+      25463.919764,
+      58964.734366
+    ],
+    "Specific Energy Consumption": [
+      176.60471020973912,
+      340.6083977897715
+    ]
+  },
+  "chosen_models": {
+    "Distillate Purity": {
+      "model": "XGBoost",
+      "file": "models/distillate_purity.joblib",
+      "transform": "logit",
+      "n_train_rows": 11898,
+      "test_metrics": {
+        "R2": 0.734344867371723,
+        "MAE": 0.008317627941187926,
+        "RMSE": 0.023599248660005363
+      }
+    },
+    "Bottoms Purity": {
+      "model": "RandomForest",
+      "file": "models/bottoms_purity.joblib",
+      "transform": "logit",
+      "n_train_rows": 11898,
+      "test_metrics": {
+        "R2": 0.7439258900916808,
+        "MAE": 0.03728118461670495,
+        "RMSE": 0.07713789179175355
+      }
+    },
+    "Solvent Loss": {
+      "model": "XGBoost",
+      "file": "models/solvent_loss.joblib",
+      "transform": "log1p",
+      "n_train_rows": 11898,
+      "test_metrics": {
+        "R2": 0.463025886628333,
+        "MAE": 0.3614397684748692,
+        "RMSE": 1.321239766642858
+      }
+    },
+    "Reboiler Duty": {
+      "model": "LightGBM",
+      "file": "models/reboiler_duty.joblib",
+      "transform": "none",
+      "n_train_rows": 10728,
+      "test_metrics": {
+        "R2": 0.9881425190068915,
+        "MAE": 548.3494295430207,
+        "RMSE": 811.7248860763858
+      }
+    },
+    "Condenser Duty": {
+      "model": "LightGBM",
+      "file": "models/condenser_duty.joblib",
+      "transform": "none",
+      "n_train_rows": 10728,
+      "test_metrics": {
+        "R2": 0.9859910636900112,
+        "MAE": 617.1021537998029,
+        "RMSE": 868.2764547204353
+      }
+    },
+    "Specific Energy Consumption": {
+      "model": "LightGBM",
+      "file": "models/specific_energy_consumption.joblib",
+      "transform": "none",
+      "n_train_rows": 10728,
+      "test_metrics": {
+        "R2": 0.9840153667732598,
+        "MAE": 3.178463773235313,
+        "RMSE": 4.762468265181012
+      }
+    }
+  },
+  "selection_rule": "fastest of ['LightGBM', 'XGBoost', 'GradientBoosting', 'RandomForest'] within 0.005 val R2 of best",
+  "model_comparison": {
+    "Distillate Purity": {
+      "LightGBM": {
+        "val_R2": 0.7836347101430351,
+        "test": {
+          "R2": 0.7317609550785935,
+          "MAE": 0.00833678935042562,
+          "RMSE": 0.023713740759770386
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.788226642635114,
+        "test": {
+          "R2": 0.734344867371723,
+          "MAE": 0.008317627941187926,
+          "RMSE": 0.023599248660005363
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.7902878008576664,
+        "test": {
+          "R2": 0.7407724877058366,
+          "MAE": 0.007871116777357487,
+          "RMSE": 0.023312004423344766
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.784684273035414,
+        "test": {
+          "R2": 0.7180138248922012,
+          "MAE": 0.008752020651438115,
+          "RMSE": 0.024313807792142473
+        }
+      }
+    },
+    "Bottoms Purity": {
+      "LightGBM": {
+        "val_R2": 0.707636101640361,
+        "test": {
+          "R2": 0.7111750462514277,
+          "MAE": 0.043452460808289586,
+          "RMSE": 0.08192232806733846
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.7133728535523818,
+        "test": {
+          "R2": 0.7264785845278983,
+          "MAE": 0.040714445779713386,
+          "RMSE": 0.07972244268909405
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.7319309931370505,
+        "test": {
+          "R2": 0.7439258900916808,
+          "MAE": 0.03728118461670495,
+          "RMSE": 0.07713789179175355
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.6974530417519818,
+        "test": {
+          "R2": 0.7035762639074942,
+          "MAE": 0.04447899196675772,
+          "RMSE": 0.0829929912376772
+        }
+      }
+    },
+    "Solvent Loss": {
+      "LightGBM": {
+        "val_R2": 0.46401342685103464,
+        "test": {
+          "R2": 0.4631940512889893,
+          "MAE": 0.3631902187241835,
+          "RMSE": 1.3210328635261823
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.47342963399025983,
+        "test": {
+          "R2": 0.463025886628333,
+          "MAE": 0.3614397684748692,
+          "RMSE": 1.321239766642858
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.4630716064234318,
+        "test": {
+          "R2": 0.4753982253936183,
+          "MAE": 0.36164675958338127,
+          "RMSE": 1.3059298220756346
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.4546040444930536,
+        "test": {
+          "R2": 0.4787157359446669,
+          "MAE": 0.35962303673497126,
+          "RMSE": 1.301794011493531
+        }
+      }
+    },
+    "Reboiler Duty": {
+      "LightGBM": {
+        "val_R2": 0.983768475173597,
+        "test": {
+          "R2": 0.9881425190068915,
+          "MAE": 548.3494295430207,
+          "RMSE": 811.7248860763858
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.9832644561587254,
+        "test": {
+          "R2": 0.9883557740337631,
+          "MAE": 538.4849720662587,
+          "RMSE": 804.3923925492658
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.9838922221002496,
+        "test": {
+          "R2": 0.9884510796290309,
+          "MAE": 537.8147582312549,
+          "RMSE": 801.0937358068068
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.9827780173103455,
+        "test": {
+          "R2": 0.9878621057349166,
+          "MAE": 553.0979814331556,
+          "RMSE": 821.266895704906
+        }
+      }
+    },
+    "Condenser Duty": {
+      "LightGBM": {
+        "val_R2": 0.9806982717483513,
+        "test": {
+          "R2": 0.9859910636900112,
+          "MAE": 617.1021537998029,
+          "RMSE": 868.2764547204353
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.9807177006426147,
+        "test": {
+          "R2": 0.9857518967267497,
+          "MAE": 619.7213659293507,
+          "RMSE": 875.6568937099037
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.9809390752340221,
+        "test": {
+          "R2": 0.9863064413316917,
+          "MAE": 618.1744608196893,
+          "RMSE": 858.4472373116826
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.9795218493360598,
+        "test": {
+          "R2": 0.9851704980156837,
+          "MAE": 631.8471294541887,
+          "RMSE": 893.3440046125439
+        }
+      }
+    },
+    "Specific Energy Consumption": {
+      "LightGBM": {
+        "val_R2": 0.9791441734983557,
+        "test": {
+          "R2": 0.9840153667732598,
+          "MAE": 3.178463773235313,
+          "RMSE": 4.762468265181012
+        }
+      },
+      "XGBoost": {
+        "val_R2": 0.9794992322918615,
+        "test": {
+          "R2": 0.9837054798419526,
+          "MAE": 3.181857942556358,
+          "RMSE": 4.8084105887447075
+        }
+      },
+      "RandomForest": {
+        "val_R2": 0.9796959091273523,
+        "test": {
+          "R2": 0.9846981568074666,
+          "MAE": 3.0709225399181173,
+          "RMSE": 4.659642851392519
+        }
+      },
+      "GradientBoosting": {
+        "val_R2": 0.9784597120200292,
+        "test": {
+          "R2": 0.9837021714021529,
+          "MAE": 3.2069743370499713,
+          "RMSE": 4.808898713874657
+        }
+      }
+    }
+  },
+  "reliability_model": {
+    "file": "models/reliability.joblib",
+    "test_AUC": 0.9849828661148825,
+    "meaning": "P(Aspen returned no energy results)"
+  },
+  "cleaning_report": {
+    "rows_in": 14000,
+    "rows_out": 13998,
+    "dropped": {
+      "non_converged_status": 0,
+      "missing_or_nonnumeric_input": 0,
+      "duplicates": 0,
+      "stage_constraint_violation": 0,
+      "collapsed_purity_outliers": 2
+    },
+    "target_missing": {
+      "Distillate Purity": 0,
+      "Bottoms Purity": 0,
+      "Solvent Loss": 0,
+      "Reboiler Duty": 1391,
+      "Condenser Duty": 1391,
+      "Specific Energy Consumption": 1391
+    },
+    "stage_checks": {
+      "solvent_stage_lt_main_feed_stage": 1.0,
+      "main_feed_stage_le_total_stages": 1.0,
+      "main_feed_stage_lt_total_stages": 1.0,
+      "solvent_stage_ge_1": 1.0
+    },
+    "notes": []
+  },
+  "split": {
+    "train": 9798,
+    "val": 2100,
+    "test": 2100,
+    "seed": 42
+  },
+  "train_seconds": 135.5
+}
